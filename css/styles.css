@@ -218,7 +218,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.15;
 .detail { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; }
 .detail__desc p { color: var(--muted); margin-bottom: 18px; }
 .specs { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 28px; }
-.specs dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; }
+.specs dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: 0; }
 .spec { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .spec:nth-last-child(-n+2) { border-bottom: 0; }
 .spec dt { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
