@@ -75,4 +75,46 @@
   // Año en el footer
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
+
+  // ---- HubSpot: envío de formularios (mantiene nuestro diseño) --------------
+  // Endpoint de envío de HubSpot Forms (soporta CORS); no requiere token.
+  var HS_PORTAL = '51678305';
+  var HS_FORM = '88e15856-3e83-495e-a8ff-2b5fafb4ccdb';
+  var HS_URL = 'https://forms.hubspot.com/uploads/form/v2/' + HS_PORTAL + '/' + HS_FORM;
+
+  document.querySelectorAll('form[data-hs]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+      var nombre = val('nombre'), email = val('email'), telefono = val('telefono'), asunto = val('asunto'), mensaje = val('mensaje');
+      var msg = (asunto ? 'Asunto: ' + asunto + '\n\n' : '') + (mensaje || '');
+
+      var params = new URLSearchParams();
+      params.set('firstname', nombre);
+      params.set('email', email);
+      if (telefono) params.set('phone', telefono);
+      if (msg) params.set('message', msg);
+      params.set('hs_context', JSON.stringify({ pageUri: location.href, pageName: document.title }));
+
+      var btn = form.querySelector('[type="submit"]');
+      var original = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; }
+
+      fetch(HS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params.toString()
+      }).then(function (r) {
+        if (r.ok) {
+          form.innerHTML = '<div class="form-success"><strong>¡Gracias!</strong> Recibimos tu mensaje. Te contactaremos pronto.</div>';
+        } else {
+          if (btn) { btn.disabled = false; btn.innerHTML = original; }
+          alert('No pudimos enviar el formulario. Intenta de nuevo o escríbenos a contacto@apcedificacion.com.');
+        }
+      }).catch(function () {
+        if (btn) { btn.disabled = false; btn.innerHTML = original; }
+        alert('Error de conexión. Revisa tu internet e intenta de nuevo.');
+      });
+    });
+  });
 })();

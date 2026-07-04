@@ -211,10 +211,7 @@ const ctaBand = () => `
       <span class="eyebrow">Solicitar Información</span>
       <h2>¿Quieres impulsar tu proyecto con nosotros?</h2>
     </div>
-    <form class="ctaform__form" action="https://formsubmit.co/contacto@apcedificacion.com" method="POST">
-      <input type="hidden" name="_subject" value="Nuevo proyecto — apcedificacion.com">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
+    <form class="ctaform__form" data-hs method="POST">
       <input class="ctaform__field" type="text" name="nombre" placeholder="Nombre completo" required aria-label="Nombre completo">
       <input class="ctaform__field" type="tel" name="telefono" placeholder="Teléfono" aria-label="Teléfono">
       <input class="ctaform__field" type="email" name="email" placeholder="Correo electrónico" required aria-label="Correo electrónico">
@@ -438,9 +435,7 @@ ${header('contacto.html')}
       <div>
         <span class="eyebrow">Deja tu mensaje</span>
         <h2 class="section-title" style="margin-bottom:28px">Impulsa tu proyecto con nosotros</h2>
-        <form action="https://formsubmit.co/contacto@apcedificacion.com" method="POST">
-          <input type="hidden" name="_subject" value="Nuevo mensaje desde apcedificacion.com">
-          <input type="hidden" name="_template" value="table">
+        <form data-hs method="POST">
           <div class="field"><label for="n">Tu nombre</label><input id="n" name="nombre" type="text" required></div>
           <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" required></div>
           <div class="field"><label for="t">Asunto</label><input id="t" name="asunto" type="text"></div>
