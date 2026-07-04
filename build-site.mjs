@@ -108,13 +108,6 @@ const footer = () => `
         <div>
           <span class="footer__label">Email</span>
           <a class="footer__big" href="mailto:contacto@apcedificacion.com">contacto@apcedificacion.com</a>
-          <div class="socials">
-            <a href="#" aria-label="Facebook">${svg(I.fb)}</a>
-            <a href="#" aria-label="Twitter">${svg(I.tw)}</a>
-            <a href="#" aria-label="Google Plus">${svg(I.gp)}</a>
-            <a href="#" aria-label="Instagram">${svg(I.ig)}</a>
-            <a href="#" aria-label="LinkedIn">${svg(I.li)}</a>
-          </div>
         </div>
       </div>
     </div>
@@ -249,12 +242,6 @@ pages.index = `
 ${header('index.html')}
 <section class="hero">
   <img class="hero__bg" src="${cld(HERO_IMG, 1920, 1080)}" alt="" fetchpriority="high">
-  <div class="hero__social">
-    <span class="hero__social-line"></span>
-    <a href="#" aria-label="Facebook">${svg(I.fb)}</a>
-    <a href="#" aria-label="Twitter">${svg(I.tw)}</a>
-    <a href="#" aria-label="YouTube">${svg(I.yt)}</a>
-  </div>
   <div class="container">
     <div class="hero__inner">
       <span class="eyebrow">Gerencia de proyectos de construcción</span>
