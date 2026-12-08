@@ -2,7 +2,11 @@
 // Fotos vía Cloudinary (cloud dhg0yzpsj, f_auto,q_auto). Logo/equipo locales.
 import fs from 'node:fs';
 const OUT = '/Users/maseuali/Desktop/Hel3na/documentos/APC/apc-edificacion';
-const BASE = 'https://oscarfca.github.io/apc-edificacion/';
+const BASE = 'https://apcedificacion.com/';
+// Fecha de última revisión del contenido (dateModified / lastmod del sitemap).
+const REVISADO = '2026-12-08';
+// Descripción canónica de la empresa (la del Home), independiente de la página.
+const ORG_DESC = 'APC Edificación: gerencia integral de proyectos de construcción en México con control de tiempo, costo y calidad mediante LEAN, PMI y BIM.';
 
 const cld = (id, w, h, crop = 'fill') =>
   `https://res.cloudinary.com/dhg0yzpsj/image/upload/f_auto,q_auto,c_${crop},w_${w}${h ? `,h_${h}` : ''}/${id}`;
@@ -47,14 +51,14 @@ const head = (title, desc, slug) => {
   const url = BASE + (slug === 'index' ? '' : slug + '.html');
   const og = cld('20_-_Santarena_-_Roof_yyqqe9', 1200, 630);
   return `<!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="APC Edificación">
 <meta property="og:locale" content="es_MX">
@@ -68,13 +72,57 @@ const head = (title, desc, slug) => {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="stylesheet" href="css/styles.css">
-${slug === 'index' ? `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'GeneralContractor', name: 'APC Edificación',
-    url: BASE, logo: BASE + 'assets/logo.webp', image: og, telephone: '+523336110221',
-    description: desc, areaServed: 'MX',
-    address: { '@type': 'PostalAddress', streetAddress: 'Calle San Nicolás de Bari #677 B, Colonia Camino Real', addressLocality: 'Zapopan', addressRegion: 'Jalisco', addressCountry: 'MX' },
-    knowsAbout: ['Gerencia de obra', 'Supervisión de obra', 'Lean Construction', 'PMI', 'BIM'],
-  })}</script>` : ''}
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['GeneralContractor', 'ProfessionalService'],
+      '@id': BASE + '#organizacion',
+      name: 'APC Edificación',
+      url: BASE,
+      logo: BASE + 'assets/logo.webp',
+      image: og,
+      description: ORG_DESC,
+      telephone: '+523336110221',
+      email: 'contacto@apcedificacion.com',
+      address: { '@type': 'PostalAddress', streetAddress: 'Calle San Nicolás de Bari #677 B, Colonia Camino Real', addressLocality: 'Zapopan', addressRegion: 'Jalisco', postalCode: '45040', addressCountry: 'MX' },
+      areaServed: { '@type': 'Country', name: 'México' },
+      contactPoint: [
+        { '@type': 'ContactPoint', contactType: 'Atención a clientes', telephone: '+523336110221', email: 'contacto@apcedificacion.com', areaServed: 'MX', availableLanguage: 'es' },
+        { '@type': 'ContactPoint', contactType: 'Control presupuestal', telephone: '+523314105303', email: 'controlpresupuestal@apcedificacion.com', areaServed: 'MX', availableLanguage: 'es' },
+      ],
+      knowsAbout: ['Gerencia de obra', 'Supervisión de obra', 'Gerencia integral de proyectos', 'Control de costos de construcción', 'Lean Construction', 'PMI', 'BIM'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': BASE + '#sitio',
+      url: BASE,
+      name: 'APC Edificación',
+      inLanguage: 'es-MX',
+      publisher: { '@id': BASE + '#organizacion' },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': url + '#pagina',
+      url,
+      name: title,
+      description: desc,
+      inLanguage: 'es-MX',
+      isPartOf: { '@id': BASE + '#sitio' },
+      about: { '@id': BASE + '#organizacion' },
+      primaryImageOfPage: og,
+      dateModified: REVISADO,
+    },
+    ...(slug === 'index' ? [] : [{
+      '@type': 'BreadcrumbList',
+      '@id': url + '#ruta',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: BASE },
+        { '@type': 'ListItem', position: 2, name: title.split(' | ')[0], item: url },
+      ],
+    }]),
+  ],
+})}</script>
 </head>
 <body>`;
 };
@@ -561,9 +609,37 @@ for (const [slug, body] of Object.entries(pages)) {
   console.log('✓', slugToFile[slug] + '.html');
 }
 
-// sitemap + robots
-const today = '2026-06-24';
-const urls = Object.keys(pages).map((s) => `  <url><loc>${BASE}${s === 'index' ? '' : slugToFile[s] + '.html'}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+// sitemap + robots + llms.txt
+const urls = Object.keys(pages).map((s) => `  <url><loc>${BASE}${s === 'index' ? '' : slugToFile[s] + '.html'}</loc><lastmod>${REVISADO}</lastmod></url>`).join('\n');
 fs.writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-fs.writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
-console.log('✓ sitemap.xml, robots.txt');
+
+// Rastreadores nombrados uno por uno: varios leen solo su propio bloque y se saltan el de User-agent: *.
+const BOTS_IA = ['Googlebot', 'Google-Extended', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'cohere-ai'];
+fs.writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\n\n` +
+  BOTS_IA.map((b) => `User-agent: ${b}\nAllow: /`).join('\n\n') +
+  `\n\nSitemap: ${BASE}sitemap.xml\n`);
+
+// llms.txt: índice en texto plano del sitio para asistentes de IA.
+const llms = [
+  '# APC Edificación',
+  '',
+  '> ' + ORG_DESC,
+  '',
+  'APC Edificación es una empresa mexicana de gerencia y supervisión profesional de obra con sede en Zapopan, Jalisco. Representa al propietario frente a contratistas y proveedores para controlar tiempo, costo y calidad de principio a fin, con metodologías PMI, Lean Construction y BIM.',
+  '',
+  '- Sede: Calle San Nicolás de Bari #677 B, Colonia Camino Real, Zapopan, Jalisco, México',
+  '- Teléfono: +52 33 3611 0221',
+  '- Correo: contacto@apcedificacion.com',
+  '- Cobertura: México',
+  '- Última revisión: ' + REVISADO,
+  '',
+  '## Páginas',
+  '',
+  ...Object.keys(pages).map((s) => {
+    const u = BASE + (s === 'index' ? '' : slugToFile[s] + '.html');
+    return `- [${titles[s][0].split(' | ')[0]}](${u}): ${titles[s][1]}`;
+  }),
+  '',
+].join('\n');
+fs.writeFileSync(`${OUT}/llms.txt`, llms);
+console.log('✓ sitemap.xml, robots.txt, llms.txt');
