@@ -16,10 +16,13 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # 1. Forzar HTTPS (la segunda condición evita bucles si hay proxy SSL enfrente)
+  # 1. Forzar HTTPS, apuntando al host canonico para que http://www
+  #    llegue en UN solo salto y no en dos (las cadenas de redireccion
+  #    diluyen autoridad y gastan presupuesto de rastreo).
+  #    La segunda condicion evita bucles si hay proxy SSL enfrente.
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  RewriteRule ^ https://apcedificacion.com%{REQUEST_URI} [R=301,L]
 
   # 2. Quitar el www
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
